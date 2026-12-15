@@ -103,7 +103,7 @@ for col in ("Age", "Monthly_Visits", "Spend_USD"):
 
     def test_engine():
     # known-answer tests on tiny inputs you can verify by eye
-    assert mean([1, 2, 3, 4]) == 2.5
+        assert mean([1, 2, 3, 4]) == 2.5
     assert median([1, 2, 3, 4]) == 2.5
     assert median([1, 2, 3]) == 2
     assert percentile([1, 2, 3, 4], 0.5) == 2.5
