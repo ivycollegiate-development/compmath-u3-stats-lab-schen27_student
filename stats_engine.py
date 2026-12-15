@@ -57,7 +57,6 @@ def five_number(values):
         raise ValueError("five_number of empty list")
     return (s[0], percentile(s, 0.25), percentile(s, 0.50),
             percentile(s, 0.75), s[-1])
-
 def numeric(rows, col):
     """Extract a column as floats, skipping anything non-numeric."""
     out = []
@@ -102,7 +101,7 @@ for col in ("Age", "Monthly_Visits", "Spend_USD"):
     print(f"   min={s['min']:.2f} max={s['max']:.2f}")
     print(f"   stdev={s['stdev']:.2f} IQR={s['iqr']:.2f}")
 
-def test_engine():
+    def test_engine():
     # known-answer tests on tiny inputs you can verify by eye
     assert mean([1, 2, 3, 4]) == 2.5
     assert median([1, 2, 3, 4]) == 2.5
