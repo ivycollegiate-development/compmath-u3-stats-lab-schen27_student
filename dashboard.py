@@ -1,6 +1,21 @@
+from stats_engine import load, summarise, group_summary, numeric
+from privacy_filter import privacy_gate, describe_result, anonymize, k_value
 import matplotlib.pyplot as plt
 import statistics as st
-PUBLISHED_FIELDS = ["Age", "City"]
+
+DATA = "data/u3_project_dataset.csv"
+PUBLISHED_FIELDS = ["Age"]          # the lesson from L15: NOT Age + City
+GROUP_COLS = ["City", "Membership_Tier"]
+MIN_K = 5
+
+def load_publishable(path):
+    """Load, anonymize, gate. Returns rows only if the gate passed."""
+    rows = anonymize(load(path))
+    ok, problems, warnings = privacy_gate(rows, PUBLISHED_FIELDS, GROUP_COLS, MIN_K)
+    print(describe_result(ok, problems, warnings))
+    if not ok:
+        raise SystemExit("refusing to draw: privacy gate failed")
+    return rows
 
 def chart_spend_distribution(rows, ax):
     """Histogram of Spend_USD -- shows the skew the mean hides."""
@@ -15,10 +30,6 @@ def chart_spend_distribution(rows, ax):
             "the mean is pulled by a few very large values",
             transform=ax.transAxes, ha="right", va="top", fontsize=8,
             bbox=dict(boxstyle="round", facecolor="#fff8e1", edgecolor="#d0a000"))
-
-if __name__ == "__main__":
-    rows = load_publishable(DATA)
-    print(f"{len(rows)} rows cleared the gate")
 
 def chart_spend_by_city(rows, ax):
     """Median spend by city -- NOT the mean, and the title says so."""
@@ -45,6 +56,3 @@ def draw_all_charts(rows):
 if __name__ == "__main__":
     publishable = load_publishable(DATA)
     draw_all_charts(publishable)
-
-
-
